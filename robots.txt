@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://freespins.moscow/sitemap.xml
