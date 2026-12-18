@@ -92,3 +92,12 @@ if(location.protocol!=='file:'){
  all('a[href]').forEach(clean)
  new MutationObserver(()=>inside.querySelectorAll('a[href]').forEach(clean)).observe(inside,{childList:true,subtree:true})
 }
+
+
+// Local archive previews have no web server to resolve directory indexes.
+if(location.protocol==='file:'){
+ const localIndex=a=>{if(a.protocol==='file:' && a.pathname.endsWith('/')) a.pathname+='index.html'}
+ all('a[href]').forEach(localIndex)
+ const dialog=document.querySelector('dialog:not(#age-gate)')
+ if(dialog)new MutationObserver(()=>dialog.querySelectorAll('a[href]').forEach(localIndex)).observe(dialog,{childList:true,subtree:true})
+}
